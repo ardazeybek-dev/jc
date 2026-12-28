@@ -4,6 +4,8 @@ jc changelog
 - Enhance CLI to report unrecognized short options (e.g. `-x`) as an error
   instead of ignoring them, in standard and magic syntax
 - Enhance `amixer` parser to support the rear, center, side, and woofer channels
+- Enhance `git-log` and `git-log-s` parsers to add a `refs` field for the ref
+  names of `git log --decorate`. Note: these were previously part of `commit`
 - Enhance `hashsum` parser to support `openssl dgst`, and `shasum --tag` with
   the SHA-512/224 and SHA-512/256 algorithms
 - Enhance `iostat` and `iostat-s` parsers to support the timestamp lines of

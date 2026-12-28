@@ -1,0 +1,60 @@
+[
+  {
+    "commit": "b3f4004ca99223f682e9bd03301242730e321596",
+    "refs": [
+      "HEAD -> main",
+      "tag: v1.2"
+    ],
+    "author": "Jane Doe",
+    "author_email": "jane@example.com",
+    "date": "Sun Dec 20 10:00:00 2026 +0000",
+    "message": "Add f",
+    "epoch": 1797789600,
+    "epoch_utc": 1797760800
+  },
+  {
+    "commit": "64c8fc292a63ae9322621df07b6ddbb743695644",
+    "author": "Jane Doe",
+    "author_email": "jane@example.com",
+    "date": "Sun Dec 20 10:00:00 2026 +0000",
+    "message": "Add e",
+    "epoch": 1797789600,
+    "epoch_utc": 1797760800
+  },
+  {
+    "commit": "fe0a241dd420a5a97be325afef6d2f559571318c",
+    "refs": [
+      "tag: v1.1"
+    ],
+    "author": "Jane Doe",
+    "author_email": "jane@example.com",
+    "date": "Sun Dec 20 10:00:00 2026 +0000",
+    "message": "Add c",
+    "epoch": 1797789600,
+    "epoch_utc": 1797760800
+  },
+  {
+    "commit": "06f4b01fa5ece0d54f88f4337cd652b53e9cfe44",
+    "refs": [
+      "fix/(parens),comma"
+    ],
+    "author": "Jane Doe",
+    "author_email": "jane@example.com",
+    "date": "Sun Dec 20 10:00:00 2026 +0000",
+    "message": "(cli) add b",
+    "epoch": 1797789600,
+    "epoch_utc": 1797760800
+  },
+  {
+    "commit": "1d7bf1ba2cdc8c9ae2b2aa9fe9c0f7d63f81d03e",
+    "refs": [
+      "tag: v1.0"
+    ],
+    "author": "Jane Doe",
+    "author_email": "jane@example.com",
+    "date": "Sun Dec 20 10:00:00 2026 +0000",
+    "message": "Add a",
+    "epoch": 1797789600,
+    "epoch_utc": 1797760800
+  }
+]

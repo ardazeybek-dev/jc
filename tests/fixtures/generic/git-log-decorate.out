@@ -1,0 +1,29 @@
+commit b3f4004ca99223f682e9bd03301242730e321596 (HEAD -> main, tag: v1.2)
+Author: Jane Doe <jane@example.com>
+Date:   Sun Dec 20 10:00:00 2026 +0000
+
+    Add f
+
+commit 64c8fc292a63ae9322621df07b6ddbb743695644
+Author: Jane Doe <jane@example.com>
+Date:   Sun Dec 20 10:00:00 2026 +0000
+
+    Add e
+
+commit fe0a241dd420a5a97be325afef6d2f559571318c (tag: v1.1)
+Author: Jane Doe <jane@example.com>
+Date:   Sun Dec 20 10:00:00 2026 +0000
+
+    Add c
+
+commit 06f4b01fa5ece0d54f88f4337cd652b53e9cfe44 (fix/(parens),comma)
+Author: Jane Doe <jane@example.com>
+Date:   Sun Dec 20 10:00:00 2026 +0000
+
+    (cli) add b
+
+commit 1d7bf1ba2cdc8c9ae2b2aa9fe9c0f7d63f81d03e (tag: v1.0)
+Author: Jane Doe <jane@example.com>
+Date:   Sun Dec 20 10:00:00 2026 +0000
+
+    Add a

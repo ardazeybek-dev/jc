@@ -12,6 +12,8 @@ Additional options supported:
 - `--shortstat`
 - `--numstat`
 - `--patch`
+- `--decorate` (not with `oneline`, where the ref names cannot be told apart
+  from the subject and are part of `message`)
 
 The `epoch` calculated timestamp field is naive. (i.e. based on the
 local time of the system the parser is run on)
@@ -43,6 +45,9 @@ Schema:
     [
       {
         "commit":               string,
+        "refs": [                               # [8]
+                                string
+        ],
         "author":               string/null,
         "author_email":         string/null,
         "date":                 string,
@@ -91,6 +96,9 @@ Schema:
         shown in `Notes (<ref>):`
     [7] with `--stat`, a name that starts with three or more spaces or
         ends with spaces is not shown exactly
+    [8] only available if ref names are printed after the hash (with
+        `--decorate` or the `log.decorate` setting) and the commit has any.
+        As printed by git (e.g. "HEAD -> main" or "tag: v1.0")
 
 Examples:
 
@@ -255,7 +263,7 @@ notes_header_pattern = re.compile(r'Notes(?: \((?P<ref>.+)\))?:')
 
 class info():
     """Provides parser metadata (version, author, etc.)"""
-    version = '1.10'
+    version = '1.11'
     description = '`git log` command parser'
     author = 'Kelly Brazil'
     author_email = 'kellyjonbrazil@gmail.com'
@@ -324,6 +332,18 @@ def _is_short_oneline(line: str, output_line: Dict) -> bool:
         return False
 
     return bool(short_oneline_pattern.match(line))
+
+
+def _parse_commit_line(text: str) -> Dict:
+    # with --decorate, git prints the names of the refs that point to the
+    # commit after the hash: `<hash> (HEAD -> main, tag: v1.0)`. A ref name
+    # can contain parentheses and commas, but no spaces.
+    commit, separator, refs = text.rstrip().partition(' (')
+
+    if separator and refs.endswith(')'):
+        return {'commit': commit, 'refs': refs[:-1].split(', ')}
+
+    return {'commit': text}
 
 
 def _parse_name_email(line):
@@ -453,7 +473,7 @@ def parse(
                     numstat_found = False
                     patch_lines = []
                     notes = []
-                output_line['commit'] = line_list[1]
+                output_line.update(_parse_commit_line(line_list[1]))
                 continue
 
             if line.startswith('Merge: '):

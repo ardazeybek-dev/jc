@@ -15,6 +15,8 @@ Additional options supported:
 - `--shortstat`
 - `--numstat`
 - `--patch`
+- `--decorate` (not with `oneline`, where the ref names cannot be told apart
+  from the subject and are part of `message`)
 
 The `epoch` calculated timestamp field is naive. (i.e. based on the
 local time of the system the parser is run on)
@@ -44,6 +46,9 @@ Schema:
 
     {
       "commit":               string,
+      "refs": [                              # [8]
+                              string
+      ],
       "author":               string/null,
       "author_email":         string/null,
       "date":                 string,
@@ -98,6 +103,9 @@ Schema:
         shown in `Notes (<ref>):`
     [7] with `--stat`, a name that starts with three or more spaces or
         ends with spaces is not shown exactly
+    [8] only available if ref names are printed after the hash (with
+        `--decorate` or the `log.decorate` setting) and the commit has any.
+        As printed by git (e.g. "HEAD -> main" or "tag: v1.0")
 
 Examples:
 
@@ -110,7 +118,7 @@ import re
 from typing import List, Dict, Any, Iterable, Union
 import jc.utils
 from jc.parsers.git_log import (
-    _is_short_oneline, _parse_name_email, _notes_header, _notes_output
+    _is_short_oneline, _parse_commit_line, _parse_name_email, _notes_header, _notes_output
 )
 from jc.streaming import (
     add_jc_meta, streaming_input_type_check, streaming_line_input_type_check, raise_or_yield
@@ -126,7 +134,7 @@ patch_start_pattern = re.compile(r'^diff --(?:git|cc|combined) ')
 
 class info():
     """Provides parser metadata (version, author, etc.)"""
-    version = '1.10'
+    version = '1.11'
     description = '`git log` command streaming parser'
     author = 'Kelly Brazil'
     author_email = 'kellyjonbrazil@gmail.com'
@@ -298,7 +306,7 @@ def parse(
                         yield _finish_record(*finished, use_message=True, raw=raw)
                     except Exception as e:
                         yield raise_or_yield(ignore_exceptions, e, line)
-                output_line['commit'] = line_list[1]
+                output_line.update(_parse_commit_line(line_list[1]))
                 continue
 
             if line.startswith('Merge: '):

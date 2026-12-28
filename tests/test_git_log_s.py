@@ -680,6 +680,17 @@ class MyTests(unittest.TestCase):
                 self.assertEqual(result[0]['epoch'], epoch)
                 self.assertEqual(result[0]['epoch_utc'], epoch_utc)
 
+    def test_git_log_decorate_s(self):
+        """
+        Test 'git log --decorate'
+        """
+        path = os.path.join(THIS_DIR, os.pardir, 'tests/fixtures/generic/git-log-decorate')
+        with open(path + '.out', 'r', encoding='utf-8') as f:
+            data = f.read()
+        with open(path + '.json', 'r', encoding='utf-8') as f:
+            expected = json.loads(f.read())
+        self.assertEqual(list(jc.parsers.git_log_s.parse(data.splitlines(), quiet=True)), expected)
+
 
 if __name__ == '__main__':
     unittest.main()
